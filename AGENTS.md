@@ -1,19 +1,21 @@
 # AGENTS.md — Somatórios (instruções para Codex e Claude)
 
-Projeto de **Marcelo Antonio Pereira Marcolino** (autor). Jogo de cartas **cooperativo** de cálculo mental: 36 cartas
-(números 1–9 em 4 naipes que são os operadores + − × ÷); carta **em pé = número**, **deitada = operador**; o objetivo
-é a soma das mãos. Há duas frentes neste repositório:
+Projeto de **Marcelo Antonio Pereira Marcolino** (autor). Jogo de cartas **cooperativo** de cálculo mental: 52 cartas
+(números 0–9 e as especiais < = > em 4 naipes que são os operadores + − × ÷; até a v0.2, 36 cartas de 1 a 9); carta
+**em pé = número**, **deitada = operador**; o objetivo é a soma das mãos. Há duas frentes neste repositório:
 
 1. **App React** (`src/`) — trabalho acadêmico da A3 (USJT, 2026/1), no ar em <https://somatorios-a3.vercel.app>.
-2. **Protótipo físico v0.2** (`prototipo/Somatorios-fisico-v0.2/`) — kit print-and-play para a Área Catarse de
-   Protótipos do Diversão Offline 2027 (inscrição até **24/11/2026**).
+2. **Protótipo físico v0.3** (`prototipo/Somatorios-fisico-v0.3/`, 29/11/2026) — kit print-and-play com as cartas 0,
+   < = > e a divisão com 0. A **v0.2** (`prototipo/Somatorios-fisico-v0.2/`) foi a versão inscrita na Área Catarse de
+   Protótipos do Diversão Offline 2027 e **não deve mudar** (os QR dos PDFs enviados apontam para ela).
 
 ## Comece por aqui
 
 - **Onde o trabalho parou:** [`docs/HANDOFF_2026-11-23_prototipo-fisico.md`](docs/HANDOFF_2026-11-23_prototipo-fisico.md)
   (estado, mapa de arquivos, decisões, pendências, armadilhas). Leia antes de agir.
-- **Regras do jogo (fonte única):** `prototipo/Somatorios-fisico-v0.2/fonte/REGRAS_CANONICAS.md`.
-- **Kit físico, uso e impressão:** `prototipo/Somatorios-fisico-v0.2/LEIA-ME.md`.
+- **Regras do jogo (fonte única):** `prototipo/Somatorios-fisico-v0.3/fonte/REGRAS_CANONICAS.md`.
+- **Kit físico, uso e impressão:** `prototipo/Somatorios-fisico-v0.3/LEIA-ME.md`.
+- **Cartas especiais no app:** `docs/superpowers/specs/2026-11-29-cartas-especiais-design.md`.
 - **Roadmap do app:** `docs/STATUS.md`.
 
 ## Regras de trabalho do usuário (obrigatórias)

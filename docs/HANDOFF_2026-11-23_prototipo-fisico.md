@@ -112,7 +112,16 @@ python analises/verificar_kit.py    # páginas, termos proibidos, PREENCHER, med
 ### Do usuário (DOFF, até 24/11/2026)
 Ver §1. Checklist completo no `LEIA-ME.md` do kit.
 
-### Para a v0.3 (depois da inscrição — não mudar regras antes do playtest)
+### v0.3 (29/11/2026) — cartas 0, < = > e divisão com 0
+
+Pedido do autor. Kit novo em `prototipo/Somatorios-fisico-v0.3/` (a v0.2 ficou intacta, porque foi a inscrita no DOFF):
+52 cartas, manual de 5 páginas, simulação refeita (`fonte/analises/simular.py`) e o app com as mesmas regras
+(spec `docs/superpowers/specs/2026-11-29-cartas-especiais-design.md`). Decisões do autor: **qualquer** divisão com 0
+é derrota (0 ÷ 5 também); a "carta da operação" é a **carta deitada da conta**. Detalhes e perguntas em aberto:
+`prototipo/Somatorios-fisico-v0.3/LEIA-ME.md`. Ponto a validar no playtest: a simulação prevê vitória maior que na
+v0.2 (jogo pensado: 73–97%).
+
+### Para depois (itens abertos desde a v0.2)
 - **2 pessoas e interdependência:** com 2 pessoas, o marcador faz quem deita o operador jogar também o número seguinte.
   Observar na pág. 6 do playtest; se confirmado, pensar numa variante ou num exemplo de 3 pessoas.
 - Validar ficha técnica (tempo e idade) com dados reais; preencher a pág. 5 do kit de playtest (simulação × observado).
