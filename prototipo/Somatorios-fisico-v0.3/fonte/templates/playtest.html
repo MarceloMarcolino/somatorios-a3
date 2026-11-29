@@ -264,7 +264,7 @@
   <div class="qh">
     <div class="tq">{{ chip('soma', 5) }} Questionário depois da partida</div>
     <div class="ids">
-      <span>Código P{{ ln(7) }}</span><span>Sessão S{{ ln(8) }}</span><span>Idade {{ ln(12) }}</span>
+      <span>Código P{{ ln(7) }}</span><span>Sessão S{{ ln(8) }}</span><span>Idade {{ ln(9) }}</span><span>Baralho <span class="cx"></span>36 <span class="cx"></span>52</span>
     </div>
   </div>
   <p class="instr">Não escreva seu nome. <strong>Não existe resposta certa.</strong> Marque um X na carinha que combina com você.</p>
@@ -478,6 +478,7 @@
       <div class="cp" style="flex: 1"><span class="rot">Local</span><span class="v"></span></div>
       <div class="cp" style="flex: 0 0 24mm"><span class="rot">Sessão</span><span class="v">S{{ ln(14) }}</span></div>
       <div class="cp" style="flex: 0 0 23mm"><span class="rot">Partida nº</span><span class="v">{{ ln(15) }}</span></div>
+      <div class="cp" style="flex: 0 0 25mm"><span class="rot">Baralho</span><span class="v"><span class="cx"></span>36 <span class="cx" style="margin-left: 1.4mm"></span>52</span></div>
       <div class="cp" style="flex: 0 0 25mm"><span class="rot">Observador</span><span class="v">O{{ ln(15) }}</span></div>
     </div>
     <div class="lf">
@@ -639,7 +640,7 @@
     ('Idade mínima e Iniciante', 'Crianças de <strong>8 anos</strong> jogam sem variante e sem ajuda? Na Iniciante (6+ com um adulto), <strong>quanto</strong> mais longas ficam as partidas?', 'idades · cronômetro', ''),
     ('Partida com 5 pessoas', 'O objetivo maior (≈ 90) deixa a partida longa? Alguém fica muito tempo esperando?', 'duração · itens 7 e 8', ''),
     ('Sinal girado, 6/9 e < >', 'Leem o sinal da carta deitada de <strong>qualquer lado</strong> da mesa? Confundem 6 e 9, ou &lt; e &gt;?', 'ficha 2', 'cartas'),
-    ('Especiais e divisão com 0', 'Entendem &lt; = &gt; na soma inicial e em pé? A <strong>divisão com 0</strong> (até 0 ÷ 5) parece justa? Ficou <strong>fácil demais</strong>?', 'fichas 2, 4, 9 · item 8', ''),
+    ('Especiais: 36 × 52 cartas', '<strong>Dois grupos de 3</strong> jogam com 36 e 52 cartas em <strong>ordem invertida</strong>; após <strong>cada partida</strong>, itens 8 e 8b com o baralho marcado. Anotem erros e demora com &lt; = &gt;.', 'fichas 2, 4, 9 · 8b', ''),
     ('Cartas de ajuda e Mesa', 'Consultam a carta de ajuda <strong>Sua vez</strong>? Usam os espaços <strong>Operador</strong> e <strong>Número</strong> da Mesa e põem as cartas em <strong>Cartas jogadas</strong>, ao lado dela? Anotam cada conta na <strong>Folha de registro</strong>? A Mesa, o monte de compra e as cartas jogadas cabem na mesa de jogo?', 'mapa de calor · observe o manuseio', ''),
   ] %}
   <div class="check">
@@ -669,7 +670,6 @@
     <tr class="obs"><td class="r">Observado: vitórias sem variante <span class="nota" style="font-weight: 400">(ex.: 3 de 4)</span></td><td></td><td></td><td></td><td></td></tr>
     <tr class="obs"><td class="r">Observado: duração, média em min <span class="nota" style="font-weight: 400">(previsto 10–20)</span></td><td></td><td></td><td></td><td></td></tr>
   </table>
-  <p class="nota" style="margin: 1mm 0 0"><span class="nao-regra">A simulação compara variantes, não prevê pessoas reais. Ao acaso, vence 1–4% (2 em 3 partidas acabam na divisão com 0).</span></p>
   {{ pe(5) }}
 </section>
 

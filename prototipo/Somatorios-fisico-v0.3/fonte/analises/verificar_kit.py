@@ -74,6 +74,18 @@ def invade_rodape(page):
             tx0, ty0, tx1, ty1 = t['bbox']
             if abs(t['origin'][1] - base) > 0.3 and ty1 > y0 + 0.5 and ty0 < y1 - 0.5 and tx1 > x0 and tx0 < x1:
                 ruins.append(' '.join(t['text'][:40].split()))
+        # 3) a LINHA (borda de cima) do rodapé: texto que a cruza, ou que fica entre ela e o rodapé, sem ser o rodapé
+        #    (caso da nota da pág. 5 do playtest, juntada pelo PyMuPDF ao bloco do rodapé — revisão do Codex)
+        for d in page.get_drawings():
+            r = d.get('rect')
+            if not r or r.height > 1.5 or r.width < 150 or not (y0 - 14 <= r.y0 <= y0):
+                continue
+            for _, t in trechos:
+                tx0, ty0, tx1, ty1 = t['bbox']
+                if abs(t['origin'][1] - base) <= 0.3 or tx1 <= r.x0 or tx0 >= r.x1:
+                    continue
+                if (ty0 < r.y1 - 0.3 and ty1 > r.y0 + 0.3) or (ty0 >= r.y1 - 0.3 and ty1 <= y1 + 0.5):
+                    ruins.append(' '.join(t['text'][:40].split()))
     return list(dict.fromkeys(ruins))
 
 problemas = 0

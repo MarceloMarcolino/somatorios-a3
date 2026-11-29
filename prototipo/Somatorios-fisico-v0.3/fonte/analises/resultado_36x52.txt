@@ -1,0 +1,10 @@
+# Somatorios v0.3 — 36 x 52 cartas, regra da divisao com 0 nos dois, 4000 partidas por linha (semente fixa)
+politica   pessoas | vitoria 36  vitoria 52 | mediana de jogadas nas vitorias 36 -> 52 | vitorias em ate 5 jogadas 36 / 52 | derrota por divisao com 0 36 / 52
+aberta     2       |      91.9%       97.7% |      9 -> 9                               |   870 / 728                       |  0.0% /  0.0%
+aberta     3       |      90.7%       96.2% |     11 -> 11                              |   616 / 547                       |  0.0% /  0.1%
+aberta     4       |      80.2%       93.5% |     13 -> 13                              |   255 / 274                       |  0.1% /  0.6%
+aberta     5       |      69.5%       89.9% |     15 -> 17                              |    39 / 82                        |  0.1% /  0.8%
+silenciosa 2       |      82.9%       92.0% |     11 -> 13                              |   739 / 562                       |  0.0% /  0.2%
+silenciosa 3       |      80.1%       88.5% |      9 -> 11                              |   614 / 518                       |  0.0% /  0.4%
+silenciosa 4       |      68.7%       81.9% |     13 -> 13                              |   249 / 266                       |  0.2% /  2.7%
+silenciosa 5       |      49.1%       74.0% |     15 -> 17                              |    28 / 69                        |  0.1% /  2.9%

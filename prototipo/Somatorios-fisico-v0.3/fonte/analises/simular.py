@@ -1,5 +1,6 @@
 # Simulacao Monte Carlo do Somatorios v0.3 (regras de fonte/REGRAS_CANONICAS.md).
 # Uso: python simular.py [partidas_por_linha]  (resultado de referencia em resultado.txt, 4000 partidas)
+#      python simular.py 4000 --comparar  (36 x 52 cartas com a regra do 0 nos dois; resultado_36x52.txt)
 # Regras simuladas:
 #  - baralho de 52 cartas: 0 a 9 e as especiais < > = em 4 naipes (ou 36 cartas 1 a 9, para comparar com a v0.2);
 #  - 4 cartas por pessoa; objetivo = soma inicial das maos (< = menor numero da mao, > = maior,
@@ -211,7 +212,35 @@ def resumo(n, politica, especiais, N, semente=1234):
     )
 
 
+def comparar(N):
+    """Baralho completo (52) x variante Sem cartas especiais (36), com a regra da divisao com 0 nos dois
+    (as duas formas de jogar a v0.3). Resultado de referencia em resultado_36x52.txt."""
+    global REGRA_ZERO
+    REGRA_ZERO = True
+    print(f'# Somatorios v0.3 — 36 x 52 cartas, regra da divisao com 0 nos dois, {N} partidas por linha (semente fixa)')
+    print('politica   pessoas | vitoria 36  vitoria 52 | mediana de jogadas nas vitorias 36 -> 52 | '
+          'vitorias em ate 5 jogadas 36 / 52 | derrota por divisao com 0 36 / 52')
+    for pol in ['aberta', 'silenciosa']:
+        for n in [2, 3, 4, 5]:
+            linha = []
+            for esp in (False, True):
+                rng = random.Random(777 + 17 * n + (101 if esp else 0))
+                res = [jogar(n, pol, esp, rng) for _ in range(N)]
+                vit = [x for x in res if x['v']]
+                linha.append((len(vit) / N, statistics.median(x['t'] for x in vit) if vit else None,
+                              sum(x['t'] <= 5 for x in vit), sum(x['motivo'] == 'zero' for x in res) / N))
+            a, b = linha
+            med = lambda m: '—' if m is None else f'{m:.0f}'  # sem vitórias: sem mediana
+            print(f"{pol:10s} {n}       | {a[0]*100:9.1f}%  {b[0]*100:9.1f}% | {med(a[1]):>6} -> {med(b[1]):<6}"
+                  f"                          | {a[2]:5d} / {b[2]:<5d}                     | {a[3]*100:4.1f}% / {b[3]*100:4.1f}%",
+                  flush=True)
+
+
 if __name__ == '__main__':
+    if '--comparar' in sys.argv:
+        args = [a for a in sys.argv[1:] if a != '--comparar']
+        comparar(int(args[0]) if args else 4000)
+        raise SystemExit(0)
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 4000
     print(f'# Somatorios v0.3 — {N} partidas por linha (semente fixa)')
     for pol in ['aberta', 'silenciosa', 'aleatoria']:

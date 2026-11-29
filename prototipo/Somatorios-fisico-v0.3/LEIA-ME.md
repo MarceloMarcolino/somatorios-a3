@@ -105,6 +105,30 @@ conversa etc.) continuam valendo — veja o [LEIA-ME da v0.2](../Somatorios-fisi
   18 linhas; se acabarem, continuem em outra folha.
 - Mão sem carta de número (regra da idade): menos de 1% das partidas.
 
+### 52 cartas × variante Sem cartas especiais (36) — simulação
+
+As duas formas de jogar a v0.3, **com a regra da divisão com 0 nas duas**. Política "silenciosa" (quem deita o
+operador não vê a mão de quem joga o número), 4.000 partidas por linha
+(`python fonte/analises/simular.py 4000 --comparar`; saída completa, com a política "aberta", em
+`fonte/analises/resultado_36x52.txt`). **É simulação, não playtest:** as políticas não erram nem demoram com < = >.
+
+| Pessoas | Vitória com 36 | Vitória com 52 | Mediana de jogadas nas vitórias (36 → 52) | Vitórias em até 5 jogadas (36 / 52) | Derrota por divisão com 0 (36 / 52) |
+|---|---:|---:|---:|---:|---:|
+| 2 | 82,9% | 92,0% | 11 → 13 | 739 / 562 | 0,0% / 0,2% |
+| 3 | 80,1% | 88,5% | 9 → 11 | 614 / 518 | 0,0% / 0,4% |
+| 4 | 68,7% | 81,9% | 13 → 13 | 249 / 266 | 0,2% / 2,7% |
+| 5 | 49,1% | 74,0% | 15 → 17 | 28 / 69 | 0,1% / 2,9% |
+
+- Com 52 cartas, as **vitórias rápidas** (até 5 jogadas) **caem com 2 e 3 pessoas e sobem com 4 e 5**.
+- O maior ganho está onde o jogo era mais difícil: com **5 pessoas**, a vitória sobe cerca de **25 pontos percentuais**.
+  O risco de **fácil demais** está nos grupos de 2 e 3 (perto de 90%).
+- No baralho de 36, a regra do 0 quase não pesa (0,0–0,2% das partidas): a variante tem a dificuldade da v0.2.
+- **Como testar à mesa** (item "Especiais: 36 × 52 cartas" da pág. 5 do kit de playtest): **dois grupos de 3** jogam
+  com os dois baralhos em **ordem invertida**. Depois de **cada partida**, cada pessoa responde aos itens 8 e 8b do
+  questionário com o **baralho marcado** (o questionário e a ficha de observação têm o campo). Anotem vitória, duração,
+  erros e demora com < = >. Um grupo de 5, se der, ajuda a ver o ganho de cerca de 25 pontos. A decisão de reduzir as
+  especiais em grupos menores espera o que as pessoas relatarem à mesa.
+
 ---
 
 ## Como regerar os PDFs
@@ -118,6 +142,7 @@ python gerar_kit.py              # tudo
 python gerar_kit.py folha manual # só alguns (ids: cartas mesa manual folha professor playtest video png)
 python analises/verificar_kit.py # verificação automática (0 problemas bloqueantes em 29/11/2026)
 python analises/simular.py 4000  # simulação (resultado de referência em analises/resultado.txt)
+python analises/simular.py 4000 --comparar  # 36 × 52 cartas (analises/resultado_36x52.txt)
 ```
 
 - Textos e regras: `fonte/REGRAS_CANONICAS.md` (fonte única) e `fonte/templates/*.html`.
@@ -131,7 +156,8 @@ python analises/simular.py 4000  # simulação (resultado de referência em anal
 
 ## Perguntas em aberto (decisão do autor)
 
-1. O jogo ficou fácil demais com as especiais? (simulação: +5 a +22 pontos percentuais de vitória) — decidir depois do playtest.
+1. O jogo ficou fácil demais com as especiais? (simulação, política silenciosa: de +8 a +25 pontos percentuais de vitória em relação às
+   36 cartas, maior com 5 pessoas) — decidir depois do playtest de mesa com os dois baralhos (pág. 5 do kit de playtest).
 2. Na soma inicial, a pessoa pode **arrumar a mão** antes de somar (e assim escolher o que o = copia)? Hoje: pode.
 3. Vale gravar um vídeo novo mostrando as cartas especiais, ou o da v0.2 basta?
 4. A Mesa perdeu a dica "escreva a lápis ou use capa plástica" para caber o resumo da soma inicial: tudo bem? (a dica
