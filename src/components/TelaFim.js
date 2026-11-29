@@ -27,8 +27,23 @@ const rotuloMedalha = (id, n) => `${NOMES_OP[id]}: ${n === 0 ? 'nenhuma vez' : c
 // Tela de fim de partida (Passo 6 + recap Passo 13): vitória/derrota, a conta
 // construída, o recap de operadores, uma dica (HTTP) e o botão de nova partida.
 // Bloco com max-width centralizado (sem .row do Bootstrap).
+// Divisão com 0 (regra v0.3): a mensagem separa a matemática da regra do jogo.
+// x ÷ 0 não tem resultado; 0 ÷ x = 0 na matemática, mas no Somatórios também encerra a partida.
+function textoDivisaoComZero(info) {
+  const dividendo = formatarNumero(info.dividendo);
+  const divisor = formatarNumero(info.divisor);
+  if (info.divisor === 0) {
+    return `A conta ${dividendo} ÷ 0 é uma divisão por 0, que não tem resultado. Por isso a partida terminou.`;
+  }
+  return (
+    `O resultado parcial era 0 e a conta seguinte foi 0 ÷ ${divisor}. Na matemática, 0 ÷ ${divisor} = 0, ` +
+    'mas no Somatórios, por regra do jogo, toda divisão com 0 encerra a partida.'
+  );
+}
+
 export default function TelaFim({ estado, dicas, onNova }) {
   const venceu = estado.resultado === 'vitoria';
+  const porZero = !venceu && estado.motivo === 'divisaoComZero' && estado.divisaoComZero;
 
   // escolha estável da dica (sem Math.random no render): baseada no objetivo
   const dica = dicas && dicas.length ? dicas[estado.objetivo % dicas.length] : null;
@@ -39,7 +54,7 @@ export default function TelaFim({ estado, dicas, onNova }) {
 
   // Feedback gentil de derrota: o quanto faltou (ou passou) do alvo, sem "quase".
   let faltouTexto = null;
-  if (!venceu && estado.resultadoParcial != null) {
+  if (!venceu && !porZero && estado.resultadoParcial != null) {
     const diff = estado.objetivo - estado.resultadoParcial; // >0 faltou ; <0 passou
     const mag = Math.abs(diff);
     if (mag >= EPSILON) {
@@ -59,19 +74,23 @@ export default function TelaFim({ estado, dicas, onNova }) {
       <div role="alert" className="visually-hidden">
         {venceu
           ? 'Vitória coletiva! O grupo atingiu o valor objetivo.'
-          : 'Fim de jogo. As cartas acabaram antes do objetivo. Tentem novamente.'}
+          : porZero
+            ? `Fim de jogo: divisão com 0. ${textoDivisaoComZero(estado.divisaoComZero)}`
+            : 'Fim de jogo. As cartas acabaram antes do objetivo. Tentem novamente.'}
       </div>
       <div className="card card-ludico shadow-sm overflow-hidden">
         <div className={'fim-faixa ' + (venceu ? 'fim-faixa--vitoria' : 'fim-faixa--derrota')}>
           <i className={'fas ' + (venceu ? 'fa-trophy' : 'fa-face-smile')} aria-hidden="true"></i>
-          <h2 className="m-0">{venceu ? 'Vitória coletiva!' : 'Boa tentativa!'}</h2>
+          <h2 className="m-0">{venceu ? 'Vitória coletiva!' : porZero ? 'Divisão com 0!' : 'Boa tentativa!'}</h2>
         </div>
 
         <div className="card-body">
           <p className="lead">
             {venceu
               ? 'O grupo chegou exatamente ao valor objetivo. Todos venceram juntos!'
-              : 'As cartas acabaram antes de atingir o objetivo. Joguem de novo e tentem outra combinação!'}
+              : porZero
+                ? `${textoDivisaoComZero(estado.divisaoComZero)} Joguem de novo: com resultado 0 ou um 0 na mão, evitem o ÷!`
+                : 'As cartas acabaram antes de atingir o objetivo. Joguem de novo e tentem outra combinação!'}
           </p>
 
           <div className="fim-placar">
@@ -80,7 +99,7 @@ export default function TelaFim({ estado, dicas, onNova }) {
               <span className="fim-placar__valor txt-brand">{formatarNumero(estado.objetivo)}</span>
             </div>
             <div>
-              <span className="fim-placar__rotulo">Resultado final</span>
+              <span className="fim-placar__rotulo">{porZero ? 'Resultado parcial' : 'Resultado final'}</span>
               <span className={'fim-placar__valor ' + (venceu ? 'txt-sucesso' : 'txt-perigo')}>
                 {formatarNumero(estado.resultadoParcial)}
               </span>
@@ -95,7 +114,7 @@ export default function TelaFim({ estado, dicas, onNova }) {
           )}
 
           <p className="text-muted small mb-1">Operação construída:</p>
-          <Tableau tableau={estado.tableau} resultadoParcial={estado.resultadoParcial} />
+          <Tableau tableau={estado.tableau} resultadoParcial={estado.resultadoParcial} interrompida={!!porZero} />
 
           {totalOps > 0 && (
             <section className="fim-recap" aria-labelledby="fim-recap-titulo">

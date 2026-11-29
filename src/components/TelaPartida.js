@@ -49,10 +49,22 @@ export default function TelaPartida({ estado, onRevelar, onJogar, onAbandonar })
         donoMarcador={donoMarcador}
       />
 
-      <Tableau tableau={estado.tableau} resultadoParcial={estado.resultadoParcial} />
+      <Tableau
+        tableau={estado.tableau}
+        resultadoParcial={estado.resultadoParcial}
+        qtdJogadores={estado.jogadores.length}
+      />
 
       {estado.revelado ? (
-        <Mao jogador={jogador} proximoTipo={estado.proximoTipo} onJogar={onJogar} />
+        <Mao
+          jogador={jogador}
+          proximoTipo={estado.proximoTipo}
+          onJogar={onJogar}
+          resultadoParcial={estado.resultadoParcial}
+          operadorPendente={estado.operadorPendente}
+          cartaDeitada={estado.cartaDeitada}
+          qtdJogadores={estado.jogadores.length}
+        />
       ) : (
         <PasseDispositivo
           nome={jogador.nome}

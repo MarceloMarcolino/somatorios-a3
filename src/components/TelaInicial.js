@@ -72,6 +72,10 @@ export default function TelaInicial({ dicas, onIniciar, onAbrirEstatisticas }) {
                   </span>
                 </p>
               )}
+              <p className="dica-especiais">
+                O baralho tem o <strong>0</strong> e as cartas especiais <strong>&lt; = &gt;</strong>, que copiam
+                um número. Cuidado: <strong>divisão com 0</strong> encerra a partida! Veja “Como jogar”.
+              </p>
             </fieldset>
 
             {/* Nomes (opcional) */}

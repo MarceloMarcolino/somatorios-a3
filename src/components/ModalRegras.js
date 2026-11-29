@@ -32,18 +32,28 @@ export default function ModalRegras({ onFechar }) {
               exatamente ao <strong>valor objetivo</strong>.
             </li>
             <li className="mb-2">
-              <strong>Baralho:</strong> 36 cartas com números de 1 a 9 em quatro naipes, que são os
-              operadores <ChipOperador naipe="soma" /> +, <ChipOperador naipe="subtracao" /> −,{' '}
-              <ChipOperador naipe="multiplicacao" /> × e <ChipOperador naipe="divisao" /> ÷.
+              <strong>Baralho:</strong> 52 cartas em quatro naipes, que são os operadores{' '}
+              <ChipOperador naipe="soma" /> +, <ChipOperador naipe="subtracao" /> −,{' '}
+              <ChipOperador naipe="multiplicacao" /> × e <ChipOperador naipe="divisao" /> ÷. Cada naipe tem
+              10 cartas de número (0 a 9) e 3 cartas especiais: <strong>&lt; (menor)</strong>,{' '}
+              <strong>= (igual)</strong> e <strong>&gt; (maior)</strong>, que não têm número: copiam um.
             </li>
             <li className="mb-2">
-              <strong>Início:</strong> cada jogador recebe 4 cartas. O objetivo é a soma dos valores
-              de todas as cartas distribuídas.
+              <strong>Início:</strong> cada jogador recebe 4 cartas. O objetivo é a soma das mãos de
+              todos (o app calcula). Na soma da mão, o &lt; vale a menor carta de número da mão, o &gt; vale
+              a maior e o = copia a carta à direita (o = da ponta direita copia a primeira carta). Mão sem
+              nenhuma carta de número? A parte desse jogador é a <strong>idade</strong> dele (o app pergunta).
             </li>
             <li className="mb-2">
               <strong>Na sua vez:</strong> jogue uma carta. A sequência é sempre{' '}
               <em>número, operador, número, operador...</em> A mesma carta vale como número (em pé)
               ou como operador (deitada: o sinal grande das faixas fica de pé).
+            </li>
+            <li className="mb-2">
+              <strong>Cartas especiais em pé:</strong> copiam o número da carta deitada da conta: o &lt;
+              vale esse número menos 1, o = vale o mesmo e o &gt; vale mais 1. Sem número para copiar
+              (primeira carta da partida, ou carta deitada também especial), vale o número de jogadores: com
+              4 jogadores, o &lt; vale 3, o = vale 4 e o &gt; vale 5. O app mostra quanto cada uma vale.
             </li>
             <li className="mb-2">
               <strong>Marcador Início da rodada (2 ou 4 jogadores):</strong> quem começa fica com o
@@ -57,9 +67,15 @@ export default function ModalRegras({ onFechar }) {
               prioridade de operações. Quando uma divisão não der exata, o resultado é arredondado
               para o inteiro mais próximo. Após jogar, você compra uma carta nova.
             </li>
+            <li className="mb-2">
+              <strong>Divisão com 0:</strong> se a conta for uma divisão e tiver 0 (resultado parcial 0,
+              como em 0 ÷ 5, ou número 0, como em 12 ÷ 0), a partida acaba e todos perdem. Na matemática,
+              0 ÷ 5 = 0; só a divisão por 0 não tem resultado. No Somatórios, por regra do jogo, toda
+              divisão com 0 encerra a partida.
+            </li>
             <li>
               <strong>Vitória:</strong> o resultado parcial bate o objetivo (todos vencem juntos).{' '}
-              <strong>Derrota:</strong> as cartas acabam antes disso.
+              <strong>Derrota:</strong> as cartas acabam antes disso, ou acontece uma divisão com 0.
             </li>
           </ol>
         </div>

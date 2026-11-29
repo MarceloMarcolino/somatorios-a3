@@ -9,13 +9,14 @@ import {
 } from './utils/estatisticas';
 import TelaInicial from './components/TelaInicial';
 import TelaPartida from './components/TelaPartida';
+import TelaIdade from './components/TelaIdade';
 import TelaFim from './components/TelaFim';
 import Estatisticas from './components/Estatisticas';
 
 // Componente raiz: decide qual TELA mostrar conforme a fase do jogo,
 // busca (HTTP) as dicas e registra estatísticas ao fim de cada partida.
 export default function App() {
-  const { estado, iniciarPartida, revelarMao, jogarCarta, voltarAoInicio } = useSomatorios();
+  const { estado, iniciarPartida, informarIdade, revelarMao, jogarCarta, voltarAoInicio } = useSomatorios();
 
   // Requisito HTTP: dicas matemáticas simuladas (axios), uma vez na montagem.
   const [dicas, setDicas] = useState([]);
@@ -67,6 +68,15 @@ export default function App() {
             dicas={dicas}
             onIniciar={iniciarPartida}
             onAbrirEstatisticas={() => setMostrarEstat(true)}
+          />
+        )}
+
+        {estado.fase === 'idade' && (
+          <TelaIdade
+            key={estado.pendentesIdade[0]}
+            jogador={estado.jogadores[estado.pendentesIdade[0]]}
+            onInformar={informarIdade}
+            onAbandonar={voltarAoInicio}
           />
         )}
 

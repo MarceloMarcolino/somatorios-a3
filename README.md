@@ -24,11 +24,16 @@ Build de produção: `npm run build` (gera a pasta `build/`).
 ## 🎮 Regras do jogo
 
 1. **Objetivo:** o grupo joga **junto** para que o resultado da conta chegue **exatamente** ao *valor objetivo*.
-2. **Baralho:** 36 cartas (números **1–9** em 4 naipes = operadores **+ − × ÷**).
-3. **Início:** cada jogador recebe 4 cartas; o **objetivo** é a soma dos valores de todas as cartas distribuídas.
+2. **Baralho:** 52 cartas em 4 naipes = operadores **+ − × ÷**: números **0–9** e as especiais **< (menor), = (igual)
+   e > (maior)**, que copiam um número (regras v0.3 do protótipo físico, `prototipo/Somatorios-fisico-v0.3/`).
+3. **Início:** cada jogador recebe 4 cartas; o **objetivo** é a soma das mãos. Na soma, `<` vale o menor número da mão,
+   `>` o maior e `=` copia a carta à direita (a última copia a primeira); mão sem carta de número vale a idade do jogador.
 4. **Turnos:** a sequência é sempre *número → operador → número → operador…*; a mesma carta vale como **número** (em pé) ou **operador** (deitada).
 5. **Cálculo:** da esquerda para a direita, sem prioridade de operações; após jogar, compra-se uma carta nova.
-6. **Vitória:** resultado parcial = objetivo. **Derrota:** as cartas acabam antes disso.
+6. **Especial em pé:** copia o número *n* da carta deitada (`<` = *n* − 1, `=` = *n*, `>` = *n* + 1); sem número
+   deitado, *n* = número de jogadores.
+7. **Vitória:** resultado parcial = objetivo. **Derrota:** as cartas acabam antes disso **ou** há uma **divisão com 0**
+   (0 ÷ 5 ou 12 ÷ 0; na matemática 0 ÷ 5 = 0, mas no jogo, por regra, toda divisão com 0 encerra a partida).
 
 > Modo **pass-and-play**: as cartas de cada jogador ficam escondidas até ele confirmar "Sou *fulano*, ver minhas cartas".
 

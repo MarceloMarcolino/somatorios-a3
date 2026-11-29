@@ -1,10 +1,12 @@
 import React, { useId } from 'react';
 import { OPERADORES } from '../utils/baralho';
 
-// ====== Desenho das cartas do protótipo físico v0.2 (SVG) ======
-// Porta para React a mesma geometria de prototipo/Somatorios-fisico-v0.2/fonte/somatorios_svg.py:
+// ====== Desenho das cartas do protótipo físico v0.3 (SVG) ======
+// Porta para React a mesma geometria de prototipo/Somatorios-fisico-v0.3/fonte/somatorios_svg.py:
 // carta 63 × 88 mm, faixas laterais na cor do naipe com o índice, o sinal pequeno e o sinal grande
 // girado 90° ("deite para qualquer lado"), número central, nome do naipe e 6/9 sublinhados.
+// Cartas especiais (< = >): o sinal no centro, o nome por extenso embaixo dele e uma etiqueta branca
+// com o nome abaixo do índice (mostra o lado de cima; o < e o > NÃO levam traço, que viraria ≤ ≥).
 // Tudo em milímetros no viewBox; o tamanho na tela vem do CSS.
 // Os desenhos são decorativos (aria-hidden): quem usa o componente dá o rótulo acessível.
 
@@ -23,6 +25,8 @@ const LW = W - 2 * INSET; // 61,4
 const LH = H - 2 * INSET; // 86,4
 
 const POR_ID = Object.fromEntries(OPERADORES.map((op) => [op.id, op]));
+// nome das especiais, pelo sinal desenhado no centro
+const NOME_ESPECIAL = { '<': 'MENOR', '=': 'IGUAL', '>': 'MAIOR' };
 
 // Sinal geométrico (simétrico a 180°) centrado em (cx, cy), tamanho s.
 function Sinal({ naipe, cx, cy, s, cor, girar = 0 }) {
@@ -76,7 +80,7 @@ function Numero({ x, y, valor, tam, cor, subLarg = 0.42, subEsp = 0.075, subDesl
       >
         {valor}
       </text>
-      {(valor === 6 || valor === 9) && (
+      {(valor === 6 || valor === 9) && ( // só 6 e 9: no < e no > o traço viraria ≤ ≥
         <rect x={x - lw / 2} y={y + tam * subDesl} width={lw} height={lh} rx={lh / 2} fill={cor} />
       )}
     </>
@@ -110,6 +114,33 @@ export const COR_INDICE = Object.fromEntries(
   OPERADORES.map((op) => [op.id, contraste('#ffffff', op.cor) >= 4.5 ? '#fff' : TINTA])
 );
 
+// Etiqueta branca com o nome da especial (MENOR/IGUAL/MAIOR) abaixo do índice da faixa.
+function EtiquetaEspecial({ valor, cx, cy }) {
+  const nome = NOME_ESPECIAL[valor];
+  if (!nome) return null;
+  const pw = 10.4;
+  const ph = 3.5;
+  return (
+    <>
+      <rect x={cx - pw / 2} y={cy - ph / 2} width={pw} height={ph} rx={ph / 2} fill="#fff" />
+      <text
+        x={cx}
+        y={cy + 0.05}
+        fontFamily={FONTE}
+        fontWeight="700"
+        fontSize="2.35"
+        letterSpacing="0.1"
+        fill={TINTA}
+        textAnchor="middle"
+        dominantBaseline="central"
+      >
+        {nome}
+      </text>
+    </>
+  );
+}
+
+// valor: 0–9 (carta de número) ou '<', '=', '>' (carta especial).
 function conteudoFrente(valor, naipe) {
   const op = POR_ID[naipe];
   const cor = op.cor;
@@ -118,6 +149,7 @@ function conteudoFrente(valor, naipe) {
   const faixa = (
     <>
       <Numero x={fx} y={Y0 + 8.6} valor={valor} tam={10.5} cor={COR_INDICE[naipe]} subLarg={0.34} subEsp={0.06} subDesl={0.48} />
+      <EtiquetaEspecial valor={valor} cx={fx} cy={Y0 + 15.2} />
       <Sinal naipe={naipe} cx={fx} cy={Y0 + 21} s={5.6} cor="#fff" />
       <Sinal naipe={naipe} cx={fx} cy={H / 2} s={9.6} cor="#fff" girar={90} />
     </>
@@ -139,6 +171,21 @@ function conteudoFrente(valor, naipe) {
       <g>{faixa}</g>
       <g transform={`rotate(180 ${W / 2} ${H / 2})`}>{faixa}</g>
       <Numero x={W / 2} y={H / 2 - 1.2} valor={valor} tam={40} cor={TINTA} />
+      {NOME_ESPECIAL[valor] && (
+        <text
+          x={W / 2}
+          y={H / 2 + 22.5}
+          fontFamily={FONTE}
+          fontWeight="600"
+          fontSize="4.2"
+          letterSpacing="0.35"
+          fill={TINTA}
+          textAnchor="middle"
+          dominantBaseline="central"
+        >
+          {NOME_ESPECIAL[valor]}
+        </text>
+      )}
       <text x={W / 2} y={Y0 + LH - 5.2} {...textoNaipe}>
         {nome}
       </text>
@@ -166,7 +213,8 @@ function svgCarta(conteudo, deitada, className) {
   );
 }
 
-// Frente da carta. naipe = id do operador ('soma' | 'subtracao' | 'multiplicacao' | 'divisao').
+// Frente da carta. valor = 0–9 ou '<' | '=' | '>' (use rotuloFace(carta) de utils/baralho);
+// naipe = id do operador ('soma' | 'subtracao' | 'multiplicacao' | 'divisao').
 export function FrenteCarta({ valor, naipe, deitada = false, className = 'carta-fisica' }) {
   return svgCarta(conteudoFrente(valor, naipe), deitada, className);
 }
